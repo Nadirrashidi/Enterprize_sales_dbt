@@ -1,0 +1,18 @@
+{
+  "properties": {
+    "source": {
+      "type": "MSSQL",
+      "typeProperties": {
+        "connection": "53c2b083-5c1c-479b-b243-b9532a51535a"
+      }
+    },
+    "target": {
+      "type": "MountedRelationalDatabase",
+      "typeProperties": {
+        "defaultSchema": "dbo",
+        "format": "Delta",
+        "retentionInDays": 1
+      }
+    }
+  }
+}

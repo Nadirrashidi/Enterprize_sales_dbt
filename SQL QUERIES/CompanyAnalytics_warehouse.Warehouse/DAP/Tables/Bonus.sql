@@ -1,0 +1,6 @@
+CREATE TABLE [DAP].[Bonus] (
+
+	[WORKER_REF_ID] int NULL, 
+	[BONUS_AMOUNT] int NULL, 
+	[BONUS_DATE] datetime2(6) NULL
+);

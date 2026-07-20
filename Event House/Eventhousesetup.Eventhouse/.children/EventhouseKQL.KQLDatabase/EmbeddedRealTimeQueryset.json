@@ -1,0 +1,22 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "be763180-bce9-4f8d-bb1e-ce53e7f41614",
+        "clusterUri": "https://trd-r0w9bvkn6hwcvjzpgg.z0.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "4a0725b0-d39e-4766-b8d4-1b6795a418e3",
+        "databaseItemName": "AnomalyEventhouse"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "2bb09d0c-f5d8-4a83-8bda-8faf011a2833",
+        "content": "DailySales\n| take 10\n\nDailySales\n| summarize count()",
+        "title": "Tab",
+        "dataSourceId": "be763180-bce9-4f8d-bb1e-ce53e7f41614"
+      }
+    ]
+  }
+}

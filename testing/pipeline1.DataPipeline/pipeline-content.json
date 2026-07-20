@@ -1,0 +1,68 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Wait",
+        "typeProperties": {
+          "waitTimeInSeconds": 1
+        },
+        "name": "Wait1",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "b452a2b8-c446-9176-41fa-df188b491e96",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "a": {
+              "value": "@pipeline().parameters.a",
+              "type": "int"
+            },
+            "b": {
+              "value": {
+                "value": "@pipeline().parameters.b",
+                "type": "Expression"
+              },
+              "type": "int"
+            },
+            "c": {
+              "value": {
+                "value": "@pipeline().parameters.c",
+                "type": "Expression"
+              },
+              "type": "int"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Notebook1",
+        "dependsOn": [
+          {
+            "activity": "Wait1",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "c": {
+        "type": "int"
+      }
+    }
+  }
+}

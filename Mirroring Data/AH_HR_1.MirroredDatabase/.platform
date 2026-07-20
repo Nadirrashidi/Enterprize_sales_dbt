@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "MirroredDatabase",
+    "displayName": "AH_HR_1"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "23c82843-4a41-be4e-41b4-8e8e9db85b8a"
+  }
+}

@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["IoT_SensorData","ServerMetrics","ECommerceSales","ApplicationLogs","CustomerJourney"]
+
+ref table IoT_SensorData
+ref table DateTableTemplate_21777ee1-42b4-4946-b93a-cab0b5b3ed2d
+ref table LocalDateTable_3e28bd05-5686-4bf2-8082-0bb547b81872
+ref table LocalDateTable_6bbe4b3a-8a6a-4857-964d-f503f6b1fa48
+ref table ServerMetrics
+ref table LocalDateTable_fa19aeb5-4812-4ebe-8b7b-ac62f0db103d
+ref table LocalDateTable_979c4893-9af7-44e9-b92d-706dfc96871e
+ref table ECommerceSales
+ref table LocalDateTable_5ccdc052-dab9-4829-aaea-b6444f4e34db
+ref table LocalDateTable_35dccc18-a6b2-4d8d-bbdf-a23d439c29e3
+ref table ApplicationLogs
+ref table LocalDateTable_6a7b5ff7-a8da-46ab-9090-88a1458575f4
+ref table LocalDateTable_e0fe62d9-39b2-4674-b230-23381d19ef05
+ref table CustomerJourney
+ref table LocalDateTable_db2fb72c-9ac1-4c29-b5cf-afebaa41abce
+ref table LocalDateTable_78068a1b-16ab-499c-953c-02d3960187b3
+ref table LocalDateTable_3f86bcfb-b599-425f-9993-75e0fa3d43ad
+ref table LocalDateTable_b53c84c5-baf8-4e6e-ab07-6665360fcc75
+ref table LocalDateTable_b69c467e-d365-4dbd-a1e8-76c57f64e804
+
+ref cultureInfo en-US
+

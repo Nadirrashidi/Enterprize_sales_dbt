@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "Tenant_Migration_LakeHouse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7dd9c1f3-e53f-9112-4d59-cf20f588ac89"
+  }
+}

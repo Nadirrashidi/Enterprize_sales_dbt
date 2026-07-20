@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "Pyspark_Practice"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "90daf440-2055-9037-4fc4-f0884a72d6c5"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDatabase",
+    "displayName": "KQL_Learn_Event_House",
+    "description": "KQL_Learn_Event_House"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "639c68f0-9b4d-9921-4a7e-37bbf78de1e0"
+  }
+}

@@ -1,0 +1,217 @@
+table ApplicationLogs
+	lineageTag: b2b53399-32c1-4a29-9697-87b301720b46
+
+	column LogID
+		dataType: int64
+		formatString: 0
+		lineageTag: f1c0c312-b75b-4fc9-aad7-5d53984f7740
+		summarizeBy: count
+		sourceColumn: LogID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LogDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f99934e2-e85f-49e9-afc3-fc3ca7f7c1b1
+		summarizeBy: none
+		sourceColumn: LogDateTime
+
+		variation Variation
+			isDefault
+			relationship: 0f6a0364-0146-49be-8bff-250dbe81faef
+			defaultHierarchy: LocalDateTable_6a7b5ff7-a8da-46ab-9090-88a1458575f4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column LogLevel
+		dataType: string
+		lineageTag: 3c05b55e-f7e8-4b2e-b700-ff97c4091f51
+		summarizeBy: none
+		sourceColumn: LogLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceComponent
+		dataType: string
+		lineageTag: 611f8602-b41d-4407-acba-df0e02b69afa
+		summarizeBy: none
+		sourceColumn: SourceComponent
+
+		annotation SummarizationSetBy = Automatic
+
+	column UserID
+		dataType: string
+		lineageTag: bcd4ad13-9e61-4d77-841f-e7e26633b5ed
+		summarizeBy: none
+		sourceColumn: UserID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SessionID
+		dataType: string
+		lineageTag: 8eb09552-0102-4e15-bc2c-7d80a14a8067
+		summarizeBy: none
+		sourceColumn: SessionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Message
+		dataType: string
+		lineageTag: aec413eb-9358-49ae-860c-711c6cb0a509
+		summarizeBy: none
+		sourceColumn: Message
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExceptionDetails
+		dataType: string
+		lineageTag: 373d0e69-94df-4aae-8497-d5644926880d
+		summarizeBy: none
+		sourceColumn: ExceptionDetails
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResponseTime_ms
+		dataType: int64
+		formatString: 0
+		lineageTag: d41793f5-1aff-43ca-8734-e23cf046a5ba
+		summarizeBy: sum
+		sourceColumn: ResponseTime_ms
+
+		annotation SummarizationSetBy = Automatic
+
+	column HTTP_Status
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e340973-ff74-4558-9037-489f211ec990
+		summarizeBy: sum
+		sourceColumn: HTTP_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientIP
+		dataType: string
+		lineageTag: d0e9ddee-d38b-4d51-a01d-b3607678eae8
+		summarizeBy: none
+		sourceColumn: ClientIP
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsertDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 66fbd181-61cf-406d-a505-46fb74d563a3
+		summarizeBy: none
+		sourceColumn: InsertDate
+
+		variation Variation
+			isDefault
+			relationship: ba9d97aa-9e89-44f9-b893-219a4d122bb3
+			defaultHierarchy: LocalDateTable_e0fe62d9-39b2-4674-b230-23381d19ef05.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Log Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d6904be3-4856-46e5-866e-1f460d0e8a77
+		summarizeBy: none
+		sourceColumn: Log Date
+
+		variation Variation
+			isDefault
+			relationship: b32c5ad5-4035-40c8-9c70-266195fc6e8f
+			defaultHierarchy: LocalDateTable_b53c84c5-baf8-4e6e-ab07-6665360fcc75.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Day Name' = FORMAT(ApplicationLogs[Log Date],"DDDD")
+		lineageTag: 93c7af27-293b-4c8a-9fc3-4aeea528b1a4
+		summarizeBy: none
+		sortByColumn: 'Day Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Number' = WEEKDAY ( ApplicationLogs[Log Date], 2 )
+		formatString: 0
+		lineageTag: 5953a75b-d02e-4f0f-baf4-dcd1f1b212fd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column LogTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: da221da3-a063-4f11-b23a-5a870ec25d5f
+		summarizeBy: none
+		sourceColumn: LogTime
+
+		variation Variation
+			isDefault
+			relationship: 9b9f9b01-7ba8-422d-9f02-9c9d65cad9b0
+			defaultHierarchy: LocalDateTable_b69c467e-d365-4dbd-a1e8-76c57f64e804.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Frame' = ```
+			
+			FORMAT ( TIME ( ApplicationLogs[Hour Number], 0, 0 ), "hh AM/PM" )
+			& " - " &
+			FORMAT ( TIME ( ApplicationLogs[Hour Number] + 1, 0, 0 ), "hh AM/PM" )
+			
+			```
+		lineageTag: a4489a23-0583-4bda-a2d1-da3f3d3fb252
+		summarizeBy: none
+		sortByColumn: 'Hour Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hour Number' = ```
+			HOUR ( ApplicationLogs[LogTime] )
+			
+			```
+		formatString: 0
+		lineageTag: c54db528-e5a7-461a-9c6b-5048ed8bb4bf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Frame Sort' = ```
+			ApplicationLogs[Hour Number]
+			
+			```
+		formatString: 0
+		lineageTag: a625e4f9-fa1c-422a-896e-bef4080dc562
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ApplicationLogs = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("23epkopltczezcxx6egx5mbf54-kca7ke7c2v4u5bd74ej6twl6dy.datawarehouse.fabric.microsoft.com"),
+				    KQL_LEARN = Source{[Name="KQL_LEARN"]}[Data],
+				    dbo_ApplicationLogs = KQL_LEARN{[Schema="dbo",Item="ApplicationLogs"]}[Data],
+				    #"Duplicated Column" = Table.DuplicateColumn(dbo_ApplicationLogs, "LogTime", "LogTime - Copy"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Duplicated Column",{{"LogTime - Copy", "Day Name"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Day Name", type date}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type",{{"Day Name", "Log Date"}, {"LogTime", "LogDateTime"}}),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Renamed Columns1", "LogDateTime", "LogDateTime - Copy"),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Duplicated Column1",{{"LogDateTime - Copy", "LogTime"}})
+				in
+				    #"Renamed Columns2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

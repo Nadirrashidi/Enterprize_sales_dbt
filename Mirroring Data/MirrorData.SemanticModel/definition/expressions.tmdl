@@ -1,0 +1,9 @@
+expression 'DirectLake - QueryFolding' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/13f58150-d5e2-4e79-847f-e113e9d97e1e/bdd760f6-df22-4784-a44f-fa58ddd10d61", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 2bad7dcd-49e8-4277-99da-128298f66c76
+
+	annotation PBI_IncludeFutureArtifacts = False
+

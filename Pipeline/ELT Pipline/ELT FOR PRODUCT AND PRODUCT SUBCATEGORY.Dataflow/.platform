@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "ELT FOR PRODUCT AND PRODUCT SUBCATEGORY"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a337bb51-e6f1-8859-45f9-012f3e0f34b6"
+  }
+}

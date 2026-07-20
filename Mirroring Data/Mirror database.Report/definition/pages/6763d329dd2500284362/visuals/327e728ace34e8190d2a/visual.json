@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "327e728ace34e8190d2a",
+  "position": {
+    "x": 430.69930619190995,
+    "y": 146.58253698128027,
+    "z": 0,
+    "height": 492.22777850503991,
+    "width": 513.943709909674,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Products"
+                    }
+                  },
+                  "Property": "ProductID"
+                }
+              },
+              "queryRef": "CountNonNull(Products.ProductID)",
+              "nativeQueryRef": "ProductID"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a84b8881304ce9cb6ff2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Products"
+              }
+            },
+            "Property": "ProductID"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

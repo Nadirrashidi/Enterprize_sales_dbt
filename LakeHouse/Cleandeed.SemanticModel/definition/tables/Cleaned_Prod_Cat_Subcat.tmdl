@@ -1,0 +1,59 @@
+table Cleaned_Prod_Cat_Subcat
+	lineageTag: c230301f-360c-4e06-bb6e-2a8c1ce481dd
+	sourceLineageTag: [dbo].[Cleaned_Prod_Cat_Subcat]
+
+	column ProductCategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f1126e3a-8068-4ff0-8467-52d666b6ebde
+		sourceLineageTag: ProductCategoryKey
+		summarizeBy: count
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		lineageTag: 4618c46b-a51a-4378-ac74-e5c7712b0de2
+		sourceLineageTag: CategoryName
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ae0f8c1-7c93-484b-b72c-f0d370d77dc7
+		sourceLineageTag: ProductSubcategoryKey
+		summarizeBy: count
+		sourceColumn: ProductSubcategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubcategoryName
+		dataType: string
+		lineageTag: 53aca751-9f36-4071-b396-1cd6651137f2
+		sourceLineageTag: SubcategoryName
+		summarizeBy: none
+		sourceColumn: SubcategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ProductCategoryKey.1'
+		dataType: int64
+		formatString: 0
+		lineageTag: 625fa738-1317-40c5-bdc7-19ba43b7ed99
+		sourceLineageTag: ProductCategoryKey.1
+		summarizeBy: sum
+		sourceColumn: ProductCategoryKey.1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cleaned_Prod_Cat_Subcat = entity
+		mode: directLake
+		source
+			entityName: Cleaned_Prod_Cat_Subcat
+			schemaName: dbo
+			expressionSource: 'DirectLake - Githubdata'
+

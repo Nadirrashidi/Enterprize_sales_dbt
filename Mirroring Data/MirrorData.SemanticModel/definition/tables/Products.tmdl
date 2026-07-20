@@ -1,0 +1,39 @@
+table Products
+	lineageTag: b13e6e07-a6da-41b5-a2b8-7951ba9f404d
+	sourceLineageTag: [dbo].[Products]
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 773283f5-3e78-4450-b145-fa5fbf1f51ac
+		sourceLineageTag: ProductID
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 9ca298e7-4d6f-4ee0-aa25-eca791782b6c
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 1bb3e50d-d577-4b84-8d12-3ba9ba60fa5a
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Products = entity
+		mode: directLake
+		source
+			entityName: Products
+			schemaName: dbo
+			expressionSource: 'DirectLake - QueryFolding'
+

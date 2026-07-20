@@ -1,0 +1,149 @@
+table IoT_SensorData
+	lineageTag: e404078a-5b95-417c-8a39-18d1eb8dcf14
+
+	column ReadingID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3974ea1a-424f-407f-b32c-23cdc8a2e4bd
+		summarizeBy: count
+		sourceColumn: ReadingID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SensorID
+		dataType: string
+		lineageTag: 6b24393d-e072-448c-8796-f9d02654e9e4
+		summarizeBy: none
+		sourceColumn: SensorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReadingTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9972bd3b-e80b-4afd-99a5-b0f185001825
+		summarizeBy: none
+		sourceColumn: ReadingTime
+
+		variation Variation
+			isDefault
+			relationship: 2f033c83-19aa-4da5-9e1e-bc0a1b6ba391
+			defaultHierarchy: LocalDateTable_3e28bd05-5686-4bf2-8082-0bb547b81872.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Temperature_C
+		dataType: double
+		lineageTag: 3e262a89-c005-49fa-8384-a07d11edc071
+		summarizeBy: sum
+		sourceColumn: Temperature_C
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Humidity_Percent
+		dataType: double
+		lineageTag: 4c5388e8-195f-47b2-81d1-b5769622644b
+		summarizeBy: sum
+		sourceColumn: Humidity_Percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Pressure_hPa
+		dataType: double
+		lineageTag: 776e7633-32d0-41e1-affd-4555128b0297
+		summarizeBy: sum
+		sourceColumn: Pressure_hPa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Vibration_Level
+		dataType: double
+		lineageTag: e2af25ee-f8b4-4ba3-b894-7746446dfa34
+		summarizeBy: sum
+		sourceColumn: Vibration_Level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Battery_Level
+		dataType: double
+		lineageTag: 9079a378-de51-417a-82ae-3814f353a577
+		summarizeBy: sum
+		sourceColumn: Battery_Level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Location_Lat
+		dataType: double
+		lineageTag: 5bb587f5-7768-4ac7-9853-d006b7b8a6c0
+		summarizeBy: sum
+		sourceColumn: Location_Lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Location_Long
+		dataType: double
+		lineageTag: 0dd63da2-f1b1-46c1-afe0-e4a06304ee7a
+		summarizeBy: sum
+		sourceColumn: Location_Long
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Status
+		dataType: string
+		lineageTag: 63c69266-ae2b-43db-a850-13d11cc1fdee
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Alert_Flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 61cfe754-6bb5-4397-a502-74fed55905a3
+		summarizeBy: none
+		sourceColumn: Alert_Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsertDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0641f092-b13c-420a-a2f4-33e74d859b46
+		summarizeBy: none
+		sourceColumn: InsertDate
+
+		variation Variation
+			isDefault
+			relationship: f311fd67-7de5-42de-a644-7582c0739920
+			defaultHierarchy: LocalDateTable_6bbe4b3a-8a6a-4857-964d-f503f6b1fa48.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition IoT_SensorData = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("23epkopltczezcxx6egx5mbf54-kca7ke7c2v4u5bd74ej6twl6dy.datawarehouse.fabric.microsoft.com"),
+				    KQL_LEARN = Source{[Name="KQL_LEARN"]}[Data],
+				    dbo_IoT_SensorData = KQL_LEARN{[Schema="dbo",Item="IoT_SensorData"]}[Data]
+				in
+				    dbo_IoT_SensorData
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "ReadingDataFromLakeHouse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "aac2a43f-ce85-8590-4c88-2d330251f8a1"
+  }
+}

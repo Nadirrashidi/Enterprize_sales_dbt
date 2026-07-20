@@ -1,0 +1,142 @@
+table ECommerceSales
+	lineageTag: ee891b46-0ca9-4f19-ad86-3ec271e44d72
+
+	column TransactionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 11908647-617b-4a88-b699-e3bdb3214bd2
+		summarizeBy: count
+		sourceColumn: TransactionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: e18c4c53-8c16-4f40-9bfa-e01045411574
+		summarizeBy: count
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 11ef2978-510c-431e-aeff-2787e4975585
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e4808fa3-45f2-4107-8b95-7dbc78558426
+		summarizeBy: none
+		sourceColumn: TransactionTime
+
+		variation Variation
+			isDefault
+			relationship: 96c72932-ee12-4e66-84c2-fc15a708ba51
+			defaultHierarchy: LocalDateTable_5ccdc052-dab9-4829-aaea-b6444f4e34db.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: a65840f8-ccd6-4f78-b842-4af88af9b246
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: c0eb38ed-67bd-4433-8ce3-b78bda0db4a4
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalAmount
+		dataType: double
+		lineageTag: 26ab261b-7ad8-4609-94e2-fa3670591941
+		summarizeBy: sum
+		sourceColumn: TotalAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: fff6f244-c54c-4070-9e71-78d6bccdd0f0
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeviceType
+		dataType: string
+		lineageTag: 8acc2c39-4d42-4ebf-b09d-cddb7abfe7ed
+		summarizeBy: none
+		sourceColumn: DeviceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 5f29e177-75d1-433f-910c-2aef0766f914
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Fraudulent
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c4893a4c-f8e0-4980-9de1-15e54d7c08df
+		summarizeBy: none
+		sourceColumn: Is_Fraudulent
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesCategory
+		dataType: string
+		lineageTag: ede99dd9-0f3f-42d1-8115-fc84f3fb076e
+		summarizeBy: none
+		sourceColumn: SalesCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsertDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c22b445b-5026-401c-9126-b380e54bf33a
+		summarizeBy: none
+		sourceColumn: InsertDate
+
+		variation Variation
+			isDefault
+			relationship: af866a77-d518-4bf2-a761-b02f54836a1d
+			defaultHierarchy: LocalDateTable_35dccc18-a6b2-4d8d-bbdf-a23d439c29e3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition ECommerceSales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("23epkopltczezcxx6egx5mbf54-kca7ke7c2v4u5bd74ej6twl6dy.datawarehouse.fabric.microsoft.com"),
+				    KQL_LEARN = Source{[Name="KQL_LEARN"]}[Data],
+				    dbo_ECommerceSales = KQL_LEARN{[Schema="dbo",Item="ECommerceSales"]}[Data]
+				in
+				    dbo_ECommerceSales
+
+	annotation PBI_ResultType = Table
+

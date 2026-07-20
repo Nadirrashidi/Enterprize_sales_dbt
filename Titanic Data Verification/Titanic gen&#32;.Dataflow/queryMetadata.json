@@ -1,0 +1,34 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "Titanic gen 2",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "Titanic": {
+      "queryId": "8ce9989b-045f-4f70-9a0d-f2f80053e7bb",
+      "queryName": "Titanic",
+      "loadEnabled": false
+    },
+    "Titanic_DataDestination": {
+      "queryId": "c6ec65b2-a408-433b-bcb4-e16f71539d4e",
+      "queryName": "Titanic_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "https://codenai-my.sharepoint.com/personal/nadir_codenai_onmicrosoft_com/",
+      "kind": "Web",
+      "connectionId": "{\"ClusterId\":\"5f7cb3dd-7c8e-4d63-ab06-fbb829da5548\",\"DatasourceId\":\"acfe8055-a1ec-4155-83c9-dc8059369bef\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"5f7cb3dd-7c8e-4d63-ab06-fbb829da5548\",\"DatasourceId\":\"8620b6ba-4c5c-4f1c-9316-b6cac9abdcb4\"}"
+    }
+  ]
+}

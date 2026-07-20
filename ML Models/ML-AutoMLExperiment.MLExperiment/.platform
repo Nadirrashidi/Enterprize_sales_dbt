@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "MLExperiment",
+    "displayName": "ML-AutoMLExperiment"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c0956958-19a9-8c71-42a6-a1b0911dd07c"
+  }
+}

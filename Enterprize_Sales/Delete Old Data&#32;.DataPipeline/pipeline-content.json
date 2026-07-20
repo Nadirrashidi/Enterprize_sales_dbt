@@ -1,0 +1,99 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Script",
+        "typeProperties": {
+          "scripts": [
+            {
+              "text": {
+                "value": "\nDECLARE @Sql NVARCHAR(MAX) = '';\n\n\n\n-- This generates \"DROP TABLE\" to completely erase the tables from existence\n\nSELECT @Sql = @Sql + 'DROP TABLE [' + s.name + '].[' + t.name + ']; ' + CHAR(13)\n\nFROM sys.tables t\n\nJOIN sys.schemas s ON t.schema_id = s.schema_id\n\nWHERE s.name IN ('bronze', 'gold', 'silver'); -- <--- Put your 3 schema names here\n\n\n\nIF LEN(@Sql) > 0\n\n    EXEC sp_executesql @Sql;",
+                "type": "Expression"
+              },
+              "type": "Query"
+            }
+          ],
+          "scriptBlockExecutionTimeout": "02:00:00"
+        },
+        "connectionSettings": {
+          "name": "Enterprise_Sales_WareHouse",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "4e0a7525-9b47-a2fd-46ac-ffa09b425076",
+              "endpoint": "23epkopltczezcxx6egx5mbf54-kca7ke7c2v4u5bd74ej6twl6dy.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "externalReferences": {
+              "connection": "7add108f-52f9-403f-958d-8be4f21106c1"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Script1",
+        "dependsOn": []
+      },
+      {
+        "type": "Office365Email",
+        "typeProperties": {
+          "body": "<p>Hii , Your Deletion script is scuessfully deleted the old data there is no issue you can now re run your pipline of the insertion data&nbsp;</p>",
+          "to": "Nadir@codenai.onmicrosoft.com",
+          "subject": "Deleteion Sucessfull"
+        },
+        "externalReferences": {
+          "connection": "6a9199f2-7585-46e2-ae03-e39972c40f35"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Office365Email1",
+        "dependsOn": [
+          {
+            "activity": "Script1",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Office365Email",
+        "typeProperties": {
+          "body": "<p>Hi , Your Deletetion of the data is failded , plese check Your Pipeline&nbsp;</p>",
+          "to": "Nadir@codenai.onmicrosoft.com",
+          "subject": "Deletion Failed"
+        },
+        "externalReferences": {
+          "connection": "6a9199f2-7585-46e2-ae03-e39972c40f35"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Office365Email2",
+        "dependsOn": [
+          {
+            "activity": "Script1",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

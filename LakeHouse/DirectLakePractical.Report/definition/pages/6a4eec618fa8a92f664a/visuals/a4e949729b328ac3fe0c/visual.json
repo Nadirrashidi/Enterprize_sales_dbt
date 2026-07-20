@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "a4e949729b328ac3fe0c",
+  "position": {
+    "x": 264.8379369838691,
+    "y": 208.57702809092279,
+    "z": 0,
+    "height": 279.93232717465958,
+    "width": 613.38112866212168,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employees"
+                    }
+                  },
+                  "Property": "Department"
+                }
+              },
+              "queryRef": "Employees.Department",
+              "nativeQueryRef": "Department"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employees"
+                    }
+                  },
+                  "Property": "EmployeeID"
+                }
+              },
+              "queryRef": "CountNonNull(Employees.EmployeeID)",
+              "nativeQueryRef": "EmployeeID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employees"
+                    }
+                  },
+                  "Property": "FirstName"
+                }
+              },
+              "queryRef": "Employees.FirstName",
+              "nativeQueryRef": "FirstName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employees"
+                    }
+                  },
+                  "Property": "JoiningDate"
+                }
+              },
+              "queryRef": "Employees.JoiningDate",
+              "nativeQueryRef": "JoiningDate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employees"
+                    }
+                  },
+                  "Property": "LastName"
+                }
+              },
+              "queryRef": "Employees.LastName",
+              "nativeQueryRef": "LastName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Employees"
+                    }
+                  },
+                  "Property": "Salary"
+                }
+              },
+              "queryRef": "Sum(Employees.Salary)",
+              "nativeQueryRef": "Salary"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c149997b982053a12ae7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employees"
+              }
+            },
+            "Property": "Department"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "67918656e3d09a531d5c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employees"
+              }
+            },
+            "Property": "FirstName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1549d0c3292bbdf385f6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employees"
+              }
+            },
+            "Property": "JoiningDate"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1c5fdceb4b7d1e4d6659",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employees"
+              }
+            },
+            "Property": "LastName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2fba0cfdf156ed5e46cd",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employees"
+              }
+            },
+            "Property": "EmployeeID"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6a32afc439a1ae869074",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employees"
+              }
+            },
+            "Property": "Salary"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

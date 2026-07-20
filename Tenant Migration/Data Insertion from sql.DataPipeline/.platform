@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Data Insertion from sql"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d3af3732-d5ef-9c9a-4f36-2e5be2a318fb"
+  }
+}

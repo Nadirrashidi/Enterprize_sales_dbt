@@ -1,0 +1,6 @@
+CREATE TABLE [DAP].[Title] (
+
+	[WORKER_REF_ID] int NULL, 
+	[WORKER_TITLE] char(25) NULL, 
+	[AFFECTED_FROM] datetime2(6) NULL
+);

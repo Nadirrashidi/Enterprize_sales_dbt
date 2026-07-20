@@ -1,0 +1,34 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "RetailData Insertion",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "retail_sales_dataset": {
+      "queryId": "a6ea3857-82af-4eb3-b69b-a5dead08a575",
+      "queryName": "retail_sales_dataset",
+      "loadEnabled": false
+    },
+    "retail_sales_dataset_DataDestination": {
+      "queryId": "deb3d535-cad7-4199-8421-5ed323540995",
+      "queryName": "retail_sales_dataset_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "https://codenai-my.sharepoint.com/personal/nadir_codenai_onmicrosoft_com/",
+      "kind": "Web",
+      "connectionId": "{\"ClusterId\":\"5f7cb3dd-7c8e-4d63-ab06-fbb829da5548\",\"DatasourceId\":\"3ca4af4a-806b-4f46-bb31-a77f61ce7d38\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"5f7cb3dd-7c8e-4d63-ab06-fbb829da5548\",\"DatasourceId\":\"8620b6ba-4c5c-4f1c-9316-b6cac9abdcb4\"}"
+    }
+  ]
+}

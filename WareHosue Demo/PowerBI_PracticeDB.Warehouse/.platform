@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "PowerBI_PracticeDB"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2c401b38-5f72-94ee-479d-8d07806cca65"
+  }
+}

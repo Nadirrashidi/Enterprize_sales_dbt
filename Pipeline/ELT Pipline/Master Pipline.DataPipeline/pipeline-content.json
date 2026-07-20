@@ -1,0 +1,143 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "246ae162-6b58-9a27-43a7-29fe33d78600",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "0979b3a7-ce30-4cc9-abe8-b5c4cf234658"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "InvokeMultipipline",
+        "dependsOn": []
+      },
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "26db7c18-bb21-9835-4da9-2a13260a6cf6",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "0979b3a7-ce30-4cc9-abe8-b5c4cf234658"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "InvokeReturns",
+        "dependsOn": [
+          {
+            "activity": "InvokeMultipipline",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "1c275f47-2081-8421-4010-fa5f999e50d1",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "0979b3a7-ce30-4cc9-abe8-b5c4cf234658"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "InvokeELTPipeline",
+        "dependsOn": [
+          {
+            "activity": "InvokeReturns",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Office365Email",
+        "typeProperties": {
+          "body": "<p>Hii , The @{pipeline().PipelineName} is Triggered on  @{pipeline().TriggerTime} and @{pipeline()?.TriggerEvent?.Type} &nbsp;and its status is Completed&nbsp;</p>\n<p><br>\n</p>\n<p></p>\n<p><br>\n</p>\n<p></p>",
+          "to": "Nadir@codenai.onmicrosoft.com",
+          "subject": "Master Pipline Running Status"
+        },
+        "externalReferences": {
+          "connection": "6a9199f2-7585-46e2-ae03-e39972c40f35"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Office365Email1",
+        "dependsOn": [
+          {
+            "activity": "InvokeELTPipeline",
+            "dependencyConditions": [
+              "Succeeded",
+              "Failed"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "MicrosoftTeams",
+        "typeProperties": {
+          "content": "<p>Hii ,&nbsp;</p>\n<p>Master Pipline is sucessfully Executed ..</p>",
+          "teamId": "09a8e48b-4973-4de8-b31d-d44975b0b6e8",
+          "channelId": "19:77d0755d928e453a8e65c3bd6fc12df9@thread.tacv2",
+          "operationType": "SendMessageInChannel",
+          "subject": "Master Pipeline Status"
+        },
+        "externalReferences": {
+          "connection": "24ef7b6f-9a49-410f-8bee-e307ef7b0f7d"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "MicrosoftTeams1",
+        "dependsOn": [
+          {
+            "activity": "Office365Email1",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

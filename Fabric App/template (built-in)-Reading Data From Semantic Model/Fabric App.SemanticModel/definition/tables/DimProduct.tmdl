@@ -1,0 +1,48 @@
+table DimProduct
+	lineageTag: 527baeb9-692a-4c52-94af-c24d8d5a3c38
+
+	column ProductID
+		dataType: string
+		lineageTag: 70332491-c000-438b-8fdd-213a354ce32e
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: bff3f437-90e0-417c-8294-05b6e81ffee1
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 6c7ec33d-fb94-45eb-a125-f4842e05b02d
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListPrice
+		dataType: double
+		lineageTag: 4b8a7bae-aa34-4c60-aba0-f0cf0f49abe4
+		summarizeBy: none
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("23epkopltczezcxx6egx5mbf54-kca7ke7c2v4u5bd74ej6twl6dy.datawarehouse.fabric.microsoft.com", "AppWareHouse"),
+				  #"Navigation 1" = Source{[Schema = "dbo", Item = "DimProduct"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

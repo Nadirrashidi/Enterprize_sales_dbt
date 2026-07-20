@@ -1,0 +1,95 @@
+{
+  "sources": [
+    {
+      "id": "680996a6-5898-4b0a-8adc-a0ed7a13e559",
+      "name": "SemanticModelLogs",
+      "type": "SampleData",
+      "properties": {
+        "type": "SemanticModelLogs"
+      }
+    },
+    {
+      "id": "d1a64939-05f3-4d28-8ab3-e74bfcb77b61",
+      "name": "Bicycles",
+      "type": "SampleData",
+      "properties": {
+        "type": "Bicycles"
+      }
+    },
+    {
+      "id": "ec8e607f-6cff-40f8-8d45-18f50287abc1",
+      "name": "StockMarket",
+      "type": "SampleData",
+      "properties": {
+        "type": "StockMarket"
+      }
+    }
+  ],
+  "destinations": [
+    {
+      "id": "31966965-51a0-4cac-b9dd-b831317c32af",
+      "name": "Eventhouse",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "DirectIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "639c68f0-9b4d-9921-4a7e-37bbf78de1e0",
+        "tableName": "",
+        "connectionName": null,
+        "mappingRuleName": null
+      },
+      "inputNodes": [
+        {
+          "name": "EventStream-stream"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "EventStream-stream",
+          "schema": {
+            "columns": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "f2b8c777-9ee6-4a89-b319-8f468d9d364c",
+      "name": "08698689-5198-4c23-bd22-0157b386708c",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "DirectIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "639c68f0-9b4d-9921-4a7e-37bbf78de1e0",
+        "tableName": "StockMarket",
+        "connectionName": "EventStream_KQL_Learn_Event_House-StockM",
+        "mappingRuleName": "StockMarket_mapping"
+      },
+      "inputNodes": [
+        {
+          "name": "EventStream-stream"
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "47482b48-fbd2-46e5-8790-a010d6aa1871",
+      "name": "EventStream-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [
+        {
+          "name": "Bicycles"
+        },
+        {
+          "name": "SemanticModelLogs"
+        },
+        {
+          "name": "StockMarket"
+        }
+      ]
+    }
+  ],
+  "operators": [],
+  "compatibilityLevel": "1.1"
+}

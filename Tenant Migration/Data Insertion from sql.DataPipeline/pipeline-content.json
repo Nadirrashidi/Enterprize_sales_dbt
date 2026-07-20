@@ -1,0 +1,640 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "Users",
+                "database": "TenantMigrationDemo"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "03b41c53-249d-4b7b-96fd-684c57451b13"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "Append",
+            "applyVOrder": true,
+            "partitionOption": "None",
+            "datasetSettings": {
+              "type": "LakehouseTable",
+              "typeProperties": {
+                "schema": "",
+                "table": "Users"
+              },
+              "schema": [],
+              "connectionSettings": {
+                "name": "Tenant_Migration_LakeHouse",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "7dd9c1f3-e53f-9112-4d59-cf20f588ac89",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Tables"
+                  },
+                  "externalReferences": {
+                    "connection": "8620b6ba-4c5c-4f1c-9316-b6cac9abdcb4"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "UserId",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "50"
+                },
+                "sink": {
+                  "name": "UserId",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "DisplayName",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "DisplayName",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "UserPrincipalName",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "UserPrincipalName",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "UserType",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "20"
+                },
+                "sink": {
+                  "name": "UserType",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "AccountStatus",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "20"
+                },
+                "sink": {
+                  "name": "AccountStatus",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CreatedDate",
+                  "type": "Date",
+                  "physicalType": "date"
+                },
+                "sink": {
+                  "name": "CreatedDate",
+                  "physicalType": "date"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Users",
+        "dependsOn": []
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "User_Storage",
+                "database": "TenantMigrationDemo"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "03b41c53-249d-4b7b-96fd-684c57451b13"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "Append",
+            "applyVOrder": true,
+            "partitionOption": "None",
+            "datasetSettings": {
+              "type": "LakehouseTable",
+              "typeProperties": {
+                "schema": "",
+                "table": "User_Storage"
+              },
+              "schema": [],
+              "connectionSettings": {
+                "name": "Tenant_Migration_LakeHouse",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "7dd9c1f3-e53f-9112-4d59-cf20f588ac89",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Tables"
+                  },
+                  "externalReferences": {
+                    "connection": "8620b6ba-4c5c-4f1c-9316-b6cac9abdcb4"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "UserId",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "50"
+                },
+                "sink": {
+                  "name": "UserId",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "OneDriveMB",
+                  "type": "Double",
+                  "physicalType": "float"
+                },
+                "sink": {
+                  "name": "OneDriveMB",
+                  "physicalType": "double"
+                }
+              },
+              {
+                "source": {
+                  "name": "MailboxMB",
+                  "type": "Double",
+                  "physicalType": "float"
+                },
+                "sink": {
+                  "name": "MailboxMB",
+                  "physicalType": "double"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "User_Storage",
+        "dependsOn": [
+          {
+            "activity": "User_Dependency",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "User_License",
+                "database": "TenantMigrationDemo"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "03b41c53-249d-4b7b-96fd-684c57451b13"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "Append",
+            "applyVOrder": true,
+            "partitionOption": "None",
+            "datasetSettings": {
+              "type": "LakehouseTable",
+              "typeProperties": {
+                "schema": "",
+                "table": "User_License"
+              },
+              "schema": [],
+              "connectionSettings": {
+                "name": "Tenant_Migration_LakeHouse",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "7dd9c1f3-e53f-9112-4d59-cf20f588ac89",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Tables"
+                  },
+                  "externalReferences": {
+                    "connection": "8620b6ba-4c5c-4f1c-9316-b6cac9abdcb4"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "UserId",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "50"
+                },
+                "sink": {
+                  "name": "UserId",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "LicenseName",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "50"
+                },
+                "sink": {
+                  "name": "LicenseName",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MonthlyCost",
+                  "type": "Double",
+                  "physicalType": "float"
+                },
+                "sink": {
+                  "name": "MonthlyCost",
+                  "physicalType": "double"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "User_License",
+        "dependsOn": [
+          {
+            "activity": "User_LoginActivity",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "User_LoginActivity",
+                "database": "TenantMigrationDemo"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "03b41c53-249d-4b7b-96fd-684c57451b13"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "Append",
+            "applyVOrder": true,
+            "partitionOption": "None",
+            "datasetSettings": {
+              "type": "LakehouseTable",
+              "typeProperties": {
+                "schema": "",
+                "table": "User_LoginActivity"
+              },
+              "schema": [],
+              "connectionSettings": {
+                "name": "Tenant_Migration_LakeHouse",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "7dd9c1f3-e53f-9112-4d59-cf20f588ac89",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Tables"
+                  },
+                  "externalReferences": {
+                    "connection": "8620b6ba-4c5c-4f1c-9316-b6cac9abdcb4"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "UserId",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "50"
+                },
+                "sink": {
+                  "name": "UserId",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "LastLoginDate",
+                  "type": "Date",
+                  "physicalType": "date"
+                },
+                "sink": {
+                  "name": "LastLoginDate",
+                  "physicalType": "date"
+                }
+              },
+              {
+                "source": {
+                  "name": "LoginCount_30D",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "LoginCount_30D",
+                  "physicalType": "integer"
+                }
+              },
+              {
+                "source": {
+                  "name": "LoginCount_90D",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "LoginCount_90D",
+                  "physicalType": "integer"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "User_LoginActivity",
+        "dependsOn": [
+          {
+            "activity": "Users",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "User_Dependency",
+                "database": "TenantMigrationDemo"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "03b41c53-249d-4b7b-96fd-684c57451b13"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "Append",
+            "applyVOrder": true,
+            "partitionOption": "None",
+            "datasetSettings": {
+              "type": "LakehouseTable",
+              "typeProperties": {
+                "schema": "",
+                "table": "User_Dependency"
+              },
+              "schema": [],
+              "connectionSettings": {
+                "name": "Tenant_Migration_LakeHouse",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "7dd9c1f3-e53f-9112-4d59-cf20f588ac89",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Tables"
+                  },
+                  "externalReferences": {
+                    "connection": "8620b6ba-4c5c-4f1c-9316-b6cac9abdcb4"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "UserId",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "50"
+                },
+                "sink": {
+                  "name": "UserId",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "TeamsOwned",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "TeamsOwned",
+                  "physicalType": "integer"
+                }
+              },
+              {
+                "source": {
+                  "name": "PowerAppsOwned",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "PowerAppsOwned",
+                  "physicalType": "integer"
+                }
+              },
+              {
+                "source": {
+                  "name": "PowerFlowsOwned",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "PowerFlowsOwned",
+                  "physicalType": "integer"
+                }
+              },
+              {
+                "source": {
+                  "name": "PowerPagesOwned",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "PowerPagesOwned",
+                  "physicalType": "integer"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "User_Dependency",
+        "dependsOn": [
+          {
+            "activity": "User_License",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

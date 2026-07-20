@@ -1,0 +1,4 @@
+relationship AutoDetected_c9e3c71b-cd75-4573-acac-e44441b6cc03
+	fromColumn: FactSales.ProductID
+	toColumn: DimProduct.ProductID
+

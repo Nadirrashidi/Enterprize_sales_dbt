@@ -1,0 +1,154 @@
+table CustomerJourney
+	lineageTag: 8e774a77-7d5b-4087-94d5-12f076d67dcd
+
+	column JourneyID
+		dataType: int64
+		formatString: 0
+		lineageTag: a4dab327-b019-4e97-901e-4f03bc37b899
+		summarizeBy: count
+		sourceColumn: JourneyID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UserID
+		dataType: string
+		lineageTag: f61af230-2dc1-4533-a7fd-2a10e97c8a4e
+		summarizeBy: none
+		sourceColumn: UserID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SessionStart
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e9906be9-75cd-40e2-ab47-6e2eb11e5239
+		summarizeBy: none
+		sourceColumn: SessionStart
+
+		variation Variation
+			isDefault
+			relationship: 6c134848-1814-4c5b-b45c-8c2d45f89255
+			defaultHierarchy: LocalDateTable_db2fb72c-9ac1-4c29-b5cf-afebaa41abce.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SessionEnd
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ffa9976d-d9c5-481d-b645-f7560791e749
+		summarizeBy: none
+		sourceColumn: SessionEnd
+
+		variation Variation
+			isDefault
+			relationship: 04bb6709-8ed0-4f22-bb39-42a737ed31ef
+			defaultHierarchy: LocalDateTable_78068a1b-16ab-499c-953c-02d3960187b3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PageViews
+		dataType: int64
+		formatString: 0
+		lineageTag: dd6d8608-9f4a-490a-82a7-5752f4801d51
+		summarizeBy: sum
+		sourceColumn: PageViews
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 14e5b29f-675b-414d-a71b-4f8671aee740
+		summarizeBy: sum
+		sourceColumn: Clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column TimeOnSite_Seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 66fe39e0-92d0-417d-8a5a-762ab785b741
+		summarizeBy: sum
+		sourceColumn: TimeOnSite_Seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column Device
+		dataType: string
+		lineageTag: 6097ab42-ffdd-4ffd-a130-ac23e0e80a17
+		summarizeBy: none
+		sourceColumn: Device
+
+		annotation SummarizationSetBy = Automatic
+
+	column Browser
+		dataType: string
+		lineageTag: 1bc61c70-3792-484c-9a1f-331ad8680404
+		summarizeBy: none
+		sourceColumn: Browser
+
+		annotation SummarizationSetBy = Automatic
+
+	column Referrer
+		dataType: string
+		lineageTag: e3ae535e-c113-4fce-9829-6ac4574fd5a5
+		summarizeBy: none
+		sourceColumn: Referrer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conversion_Event
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9dccccd2-8f4e-46ca-b295-224fc43adb32
+		summarizeBy: none
+		sourceColumn: Conversion_Event
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue_Generated
+		dataType: double
+		lineageTag: 706a06ad-45dc-46e7-8fda-bb643df705fe
+		summarizeBy: sum
+		sourceColumn: Revenue_Generated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Customer_Segment
+		dataType: string
+		lineageTag: a0417046-53b0-472a-9db0-c66ea9c408df
+		summarizeBy: none
+		sourceColumn: Customer_Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsertDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 23a662a7-f072-48e2-8495-15cb95b71970
+		summarizeBy: none
+		sourceColumn: InsertDate
+
+		variation Variation
+			isDefault
+			relationship: 6349d728-cde6-4173-8a5d-299b6cb4cc2e
+			defaultHierarchy: LocalDateTable_3f86bcfb-b599-425f-9993-75e0fa3d43ad.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition CustomerJourney = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("23epkopltczezcxx6egx5mbf54-kca7ke7c2v4u5bd74ej6twl6dy.datawarehouse.fabric.microsoft.com"),
+				    KQL_LEARN = Source{[Name="KQL_LEARN"]}[Data],
+				    dbo_CustomerJourney = KQL_LEARN{[Schema="dbo",Item="CustomerJourney"]}[Data]
+				in
+				    dbo_CustomerJourney
+
+	annotation PBI_ResultType = Table
+

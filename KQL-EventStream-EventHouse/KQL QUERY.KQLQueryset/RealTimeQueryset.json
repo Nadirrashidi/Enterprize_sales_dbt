@@ -1,0 +1,22 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "e410d70e-5e63-495a-a7db-207a2fec045b",
+        "clusterUri": "",
+        "type": "Fabric",
+        "databaseItemId": "639c68f0-9b4d-9921-4a7e-37bbf78de1e0",
+        "databaseItemName": "KQL_Learn_Event_House"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "e528e516-ef9d-4bf3-9a29-c5bd43f18099",
+        "content": "// ServerMetrics table se saare records dikhao\nexternal_table('ServerMetrics')\n\nexternal_table('ServerMetrics')\n| take 10\n\n// Sirf ServerName aur CPU_Usage_Percent dikhao\n// Project : project columns select karta hai\n\nexternal_table('ServerMetrics')\n| project ServerName , CPU_Usage_Percent\n\n// CPU_Usage_Percent ka naam CPU rakho\n\nexternal_table('ServerMetrics')\n| project ServerName, CPU=CPU_Usage_Percent\n\n// CPU usage 50% se zyada wale records nikalo\n\nexternal_table('ServerMetrics')\n| where CPU_Usage_Percent > 50 \n\n// Sirf WebServer01 ka data nikalo\n\nexternal_table('ServerMetrics')\n| where ServerName ==\"WebServer01\"\n\n// Pichhle 10d hours ka ServerMetrics data dikhao\n// ago() : relative time filtering ke liye.\nexternal_table('ServerMetrics')\n| where MetricTime >=ago(10d)\n\n// Unique ServerName list nikalo\n// Distinct : Use for list out distinct \nexternal_table('ServerMetrics')\n| distinct ServerName\n\n// Total ServerMetrics records count karo\n// count : used for counting\n\nexternal_table('ServerMetrics')\n| count \n\n// CPU usage ke hisaab se data descending order me dikhao\n// order by used for ordering the records\nexternal_table('ServerMetrics')\n| order by CPU_Usage_Percent desc \n\n// Top 5 highest CPU usage records dikhao\nexternal_table('ServerMetrics')\n| top 5 by CPU_Usage_Percent desc \n| project MetricID , CPU_Usage_Percent\n\n// Jahan Tags NULL ho wahan ka data nikalo\n// isnull(Tags) → Ye sirf un rows ko select karta hai jahan Tags ka value NULL hai.\nexternal_table('ServerMetrics')\n| where isnull(Tags)\n\n// CPU + Memory ka combined load calculate karo\n// extend : Use the extend operator to create a new column in your query.\nexternal_table('ServerMetrics')\n| extend load=CPU_Usage_Percent+Memory_Usage_Percent\n| project load , CPU_Usage_Percent, Memory_Usage_Percent\n| take 10\n\n// Active_Connections 100 se 200 ke beech wale records nikalo\n// between : used for finding the records in between the records\nexternal_table('ServerMetrics')\n| where Active_Connections between (100 ..200 )\n| project Active_Connections , ServerName\n| order by Active_Connections desc\n\n// Jahan CPU > Memory ho\n\nexternal_table('ServerMetrics')\n| extend Result = CPU_Usage_Percent > Memory_Usage_Percent\n| project Result , CPU_Usage_Percent , Memory_Usage_Percent\n| where Result==true\n\n// MetricTime ko sirf date format me dikhao\n// the format_datetime() function is used to convert a datetime value into a string with a specific format.\nexternal_table('ServerMetrics')\n| extend OnlyDate=format_datetime(MetricTime,'yyyy-MM-dd')\n| project OnlyDate ,MetricTime\n\n// Aaj ka ServerMetrics data dikhao\n// The startofday function in KQL is used to return the start of the day for a given datetime value\nexternal_table('ServerMetrics')\n| where MetricTime>=startofday(now())\n\n//Sirf 10 records dikhao\nexternal_table('ServerMetrics')\n| take 10\n\n// Maximum Disk_IO_KBps find karo\n// the summarize operator is used to aggregate data — similar to SQL’s GROUP BY\nexternal_table('ServerMetrics')\n| summarize max_disk=max(Disk_IO_KBps)\n\n// CPU usage ko 1 decimal tak round karo\nexternal_table('ServerMetrics')\n| project round(CPU_Usage_Percent,1)\n\n\n// Convert ServerName to uppercase.\n\nexternal_table('ServerMetrics')\n| distinct ServerNames=toupper(ServerName)\n\n// Check if ServerName contains “Server”.\nexternal_table('ServerMetrics')\n| search ServerName='Server'",
+        "title": "Tab",
+        "dataSourceId": "e410d70e-5e63-495a-a7db-207a2fec045b"
+      }
+    ]
+  }
+}

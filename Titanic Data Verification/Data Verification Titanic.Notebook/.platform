@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "Data Verification Titanic"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ae62131f-0765-b384-450c-f44c7a2c020a"
+  }
+}

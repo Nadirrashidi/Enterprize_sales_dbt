@@ -1,0 +1,9 @@
+expression 'DirectLake - Githubdata' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/13f58150-d5e2-4e79-847f-e113e9d97e1e/dea4f12e-4a91-439a-b217-9ddae769951c", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 3272eebc-7e63-4ee5-b663-a1869883590a
+
+	annotation PBI_IncludeFutureArtifacts = False
+

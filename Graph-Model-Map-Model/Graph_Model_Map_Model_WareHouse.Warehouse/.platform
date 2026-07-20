@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "Graph_Model_Map_Model_WareHouse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c117cfc5-184f-bc9e-4893-0f5bf553854f"
+  }
+}

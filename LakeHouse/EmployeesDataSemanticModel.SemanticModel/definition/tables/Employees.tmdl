@@ -1,0 +1,68 @@
+table Employees
+	lineageTag: a92fa1b7-9b26-4ad6-b8d5-43a884de610d
+	sourceLineageTag: [dbo].[Employees]
+
+	column EmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: acf29c77-ef44-4742-a641-43add363eff9
+		sourceLineageTag: EmployeeID
+		summarizeBy: count
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		lineageTag: f36d7bdd-178f-4beb-8d49-afa040109d7e
+		sourceLineageTag: FirstName
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		lineageTag: 214d8e4f-3ca8-4aa7-b2b5-d6c862a31799
+		sourceLineageTag: LastName
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: b3a90049-f736-48a6-b4d7-4d44357a8725
+		sourceLineageTag: Department
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salary
+		dataType: int64
+		formatString: 0
+		lineageTag: d12ece3e-db45-46f2-8bcf-9bb8452fcda6
+		sourceLineageTag: Salary
+		summarizeBy: sum
+		sourceColumn: Salary
+
+		annotation SummarizationSetBy = Automatic
+
+	column JoiningDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fd7cd661-6bef-4f8c-9daf-5fc830535b05
+		sourceLineageTag: JoiningDate
+		summarizeBy: none
+		sourceColumn: JoiningDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Employees = entity
+		mode: directLake
+		source
+			entityName: Employees
+			schemaName: dbo
+			expressionSource: 'DirectLake - PowerBiLakeHouse'
+

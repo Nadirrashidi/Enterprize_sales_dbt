@@ -1,0 +1,60 @@
+table FactSales
+	lineageTag: 465c4106-0b08-44c4-8b00-bfa8cfe519bf
+
+	column SalesID
+		dataType: string
+		lineageTag: 4376010b-cc95-47a9-a985-e254176a2513
+		summarizeBy: none
+		sourceColumn: SalesID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: string
+		lineageTag: 8d08c8d4-ce95-42e9-b6f3-5c9095a6cb06
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: cb6c596c-c4e0-4a10-91e1-7f35899b3c86
+		summarizeBy: sum
+		sourceColumn: SalesQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesAmount
+		dataType: double
+		lineageTag: 415d38ce-fd77-449b-8f3e-e70e64979304
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4d0e26e1-d4e8-4f33-b87b-3f7f9555de16
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("23epkopltczezcxx6egx5mbf54-kca7ke7c2v4u5bd74ej6twl6dy.datawarehouse.fabric.microsoft.com", "AppWareHouse"),
+				  #"Navigation 1" = Source{[Schema = "dbo", Item = "FactSales"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

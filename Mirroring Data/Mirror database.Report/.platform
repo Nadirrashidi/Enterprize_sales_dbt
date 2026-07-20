@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Mirror database"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8bc68b7d-0cdd-9e68-4e9a-7d1096f59f27"
+  }
+}

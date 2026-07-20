@@ -1,0 +1,65 @@
+relationship 2f033c83-19aa-4da5-9e1e-bc0a1b6ba391
+	joinOnDateBehavior: datePartOnly
+	fromColumn: IoT_SensorData.ReadingTime
+	toColumn: LocalDateTable_3e28bd05-5686-4bf2-8082-0bb547b81872.Date
+
+relationship f311fd67-7de5-42de-a644-7582c0739920
+	joinOnDateBehavior: datePartOnly
+	fromColumn: IoT_SensorData.InsertDate
+	toColumn: LocalDateTable_6bbe4b3a-8a6a-4857-964d-f503f6b1fa48.Date
+
+relationship cc908bdd-b34f-4351-b119-e858362f24e9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ServerMetrics.MetricTime
+	toColumn: LocalDateTable_fa19aeb5-4812-4ebe-8b7b-ac62f0db103d.Date
+
+relationship deb96551-7883-416b-ada0-1d5626df2fa9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ServerMetrics.InsertDate
+	toColumn: LocalDateTable_979c4893-9af7-44e9-b92d-706dfc96871e.Date
+
+relationship 96c72932-ee12-4e66-84c2-fc15a708ba51
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ECommerceSales.TransactionTime
+	toColumn: LocalDateTable_5ccdc052-dab9-4829-aaea-b6444f4e34db.Date
+
+relationship af866a77-d518-4bf2-a761-b02f54836a1d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ECommerceSales.InsertDate
+	toColumn: LocalDateTable_35dccc18-a6b2-4d8d-bbdf-a23d439c29e3.Date
+
+relationship 0f6a0364-0146-49be-8bff-250dbe81faef
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ApplicationLogs.LogDateTime
+	toColumn: LocalDateTable_6a7b5ff7-a8da-46ab-9090-88a1458575f4.Date
+
+relationship ba9d97aa-9e89-44f9-b893-219a4d122bb3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ApplicationLogs.InsertDate
+	toColumn: LocalDateTable_e0fe62d9-39b2-4674-b230-23381d19ef05.Date
+
+relationship 6c134848-1814-4c5b-b45c-8c2d45f89255
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CustomerJourney.SessionStart
+	toColumn: LocalDateTable_db2fb72c-9ac1-4c29-b5cf-afebaa41abce.Date
+
+relationship 04bb6709-8ed0-4f22-bb39-42a737ed31ef
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CustomerJourney.SessionEnd
+	toColumn: LocalDateTable_78068a1b-16ab-499c-953c-02d3960187b3.Date
+
+relationship 6349d728-cde6-4173-8a5d-299b6cb4cc2e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CustomerJourney.InsertDate
+	toColumn: LocalDateTable_3f86bcfb-b599-425f-9993-75e0fa3d43ad.Date
+
+relationship b32c5ad5-4035-40c8-9c70-266195fc6e8f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ApplicationLogs.'Log Date'
+	toColumn: LocalDateTable_b53c84c5-baf8-4e6e-ab07-6665360fcc75.Date
+
+relationship 9b9f9b01-7ba8-422d-9f02-9c9d65cad9b0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ApplicationLogs.LogTime
+	toColumn: LocalDateTable_b69c467e-d365-4dbd-a1e8-76c57f64e804.Date
+

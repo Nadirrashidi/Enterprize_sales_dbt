@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "Data Insertion in wh"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e591ce48-02a7-87b9-4dd4-07985f29dfc7"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {},
+  "name": "DataFlowForInseertionDataInThePowerBiLakeHouse",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "44782cbe-135e-4e36-8c04-c13961651e5f",
+  "queriesMetadata": {
+    "DefaultDestination": {
+      "queryId": "bbf132e1-7ab9-4554-ab9d-b45bb64a1308",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Employees": {
+      "queryId": "9bcd17a5-794d-46db-9c7c-369f2e67927d",
+      "queryName": "Employees",
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"5f7cb3dd-7c8e-4d63-ab06-fbb829da5548\",\"DatasourceId\":\"8620b6ba-4c5c-4f1c-9316-b6cac9abdcb4\"}"
+    },
+    {
+      "path": "eit-6-hradikpra",
+      "kind": "SQL",
+      "connectionId": "{\"ClusterId\":\"44782cbe-135e-4e36-8c04-c13961651e5f\",\"DatasourceId\":\"a32d5bc8-2050-4fcc-ab48-6b3d23cd81e3\"}"
+    }
+  ]
+}

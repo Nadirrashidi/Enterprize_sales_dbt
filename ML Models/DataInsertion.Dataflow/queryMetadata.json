@@ -1,0 +1,63 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {},
+  "name": "DataInsertion",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "44782cbe-135e-4e36-8c04-c13961651e5f",
+  "queriesMetadata": {
+    "DefaultDestination": {
+      "queryId": "05388e81-71d1-41bd-8894-2871fa101f08",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "CustomerOrders": {
+      "queryId": "a71ab902-a0ff-46fa-9ec4-b9122a59b0a2",
+      "queryName": "CustomerOrders",
+      "loadEnabled": false
+    },
+    "Customers": {
+      "queryId": "d0b6dd21-aa31-4cc3-9622-448864a34ec1",
+      "queryName": "Customers",
+      "loadEnabled": false
+    },
+    "DailySales": {
+      "queryId": "a5b08e0c-5d0f-4bb5-a2b1-6f3ec72d2516",
+      "queryName": "DailySales",
+      "loadEnabled": false
+    },
+    "Products": {
+      "queryId": "e67281ea-147e-4730-bc4e-e49b5221738b",
+      "queryName": "Products",
+      "loadEnabled": false
+    },
+    "Purchases": {
+      "queryId": "77669311-5f7c-44fd-8135-e50adbcc274f",
+      "queryName": "Purchases",
+      "loadEnabled": false
+    },
+    "SalesPredictionData": {
+      "queryId": "976cf5e2-da1f-4405-aa40-7f352923abc5",
+      "queryName": "SalesPredictionData",
+      "loadEnabled": false
+    },
+    "SystemMetrics": {
+      "queryId": "064ebe08-c75b-4608-985f-69ec62bef89a",
+      "queryName": "SystemMetrics",
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"5f7cb3dd-7c8e-4d63-ab06-fbb829da5548\",\"DatasourceId\":\"8620b6ba-4c5c-4f1c-9316-b6cac9abdcb4\"}"
+    },
+    {
+      "path": "eit-6-hradikpra",
+      "kind": "SQL",
+      "connectionId": "{\"ClusterId\":\"44782cbe-135e-4e36-8c04-c13961651e5f\",\"DatasourceId\":\"a32d5bc8-2050-4fcc-ab48-6b3d23cd81e3\"}"
+    }
+  ]
+}

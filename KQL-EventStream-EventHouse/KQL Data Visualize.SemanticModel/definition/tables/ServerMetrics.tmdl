@@ -1,0 +1,137 @@
+table ServerMetrics
+	lineageTag: 30e9d765-104f-45b5-9f72-750e0ff322c6
+
+	column MetricID
+		dataType: int64
+		formatString: 0
+		lineageTag: 033da1b5-9341-4fe1-888d-d72ab61754b5
+		summarizeBy: count
+		sourceColumn: MetricID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServerName
+		dataType: string
+		lineageTag: 6fa88d10-528d-4dfc-8c19-3d8b9e2c5f01
+		summarizeBy: none
+		sourceColumn: ServerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetricTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5738cc2a-1174-4bd5-acf4-82df6cba75c4
+		summarizeBy: none
+		sourceColumn: MetricTime
+
+		variation Variation
+			isDefault
+			relationship: cc908bdd-b34f-4351-b119-e858362f24e9
+			defaultHierarchy: LocalDateTable_fa19aeb5-4812-4ebe-8b7b-ac62f0db103d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CPU_Usage_Percent
+		dataType: double
+		lineageTag: 5fcfb112-92e7-4072-b9a8-2521db790c50
+		summarizeBy: sum
+		sourceColumn: CPU_Usage_Percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Memory_Usage_Percent
+		dataType: double
+		lineageTag: 95a3e245-6857-4d01-8a2a-6a87abcb076f
+		summarizeBy: sum
+		sourceColumn: Memory_Usage_Percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Disk_IO_KBps
+		dataType: int64
+		formatString: 0
+		lineageTag: aca18ac3-28d3-4ce5-a7c6-8456d978a6e9
+		summarizeBy: sum
+		sourceColumn: Disk_IO_KBps
+
+		annotation SummarizationSetBy = Automatic
+
+	column Network_In_Mbps
+		dataType: double
+		lineageTag: e58b0fb2-8e89-4691-96f8-d2e509d00d23
+		summarizeBy: sum
+		sourceColumn: Network_In_Mbps
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Network_Out_Mbps
+		dataType: double
+		lineageTag: ebd79b68-6e8e-4b99-8397-a7899dba4d39
+		summarizeBy: sum
+		sourceColumn: Network_Out_Mbps
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Active_Connections
+		dataType: int64
+		formatString: 0
+		lineageTag: c9e00b6b-e0f6-4454-a18a-5c6a02c2557c
+		summarizeBy: sum
+		sourceColumn: Active_Connections
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Anomaly
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: db6904e0-a297-4f9f-a202-c3c7bcb10933
+		summarizeBy: none
+		sourceColumn: Is_Anomaly
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tags
+		dataType: string
+		lineageTag: e48cdc72-41b9-420a-b7fc-55f2fea2987d
+		summarizeBy: none
+		sourceColumn: Tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsertDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c6eeb82f-c9b6-48a4-ae29-6665046df1c3
+		summarizeBy: none
+		sourceColumn: InsertDate
+
+		variation Variation
+			isDefault
+			relationship: deb96551-7883-416b-ada0-1d5626df2fa9
+			defaultHierarchy: LocalDateTable_979c4893-9af7-44e9-b92d-706dfc96871e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition ServerMetrics = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("23epkopltczezcxx6egx5mbf54-kca7ke7c2v4u5bd74ej6twl6dy.datawarehouse.fabric.microsoft.com"),
+				    KQL_LEARN = Source{[Name="KQL_LEARN"]}[Data],
+				    dbo_ServerMetrics = KQL_LEARN{[Schema="dbo",Item="ServerMetrics"]}[Data]
+				in
+				    dbo_ServerMetrics
+
+	annotation PBI_ResultType = Table
+

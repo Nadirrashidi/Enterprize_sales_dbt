@@ -1,0 +1,26 @@
+CREATE TABLE [gold].[gold_reporting_sales] (
+
+	[SalesLineID] varchar(8000) NULL, 
+	[OrderID] varchar(8000) NULL, 
+	[OrderDate] date NULL, 
+	[Quantity] int NULL, 
+	[UnitPrice] decimal(10,2) NULL, 
+	[GrossSales] decimal(10,2) NULL, 
+	[DiscountAmount] decimal(10,2) NULL, 
+	[NetSales] decimal(10,2) NULL, 
+	[TotalCost] decimal(10,2) NULL, 
+	[Profit] decimal(10,2) NULL, 
+	[CustomerFullName] varchar(8000) NULL, 
+	[CustomerFirstName] varchar(8000) NULL, 
+	[CustomerLastName] varchar(8000) NULL, 
+	[CustomerSegment] varchar(8000) NULL, 
+	[ProductName] varchar(8000) NULL, 
+	[ProductCategory] varchar(8000) NULL, 
+	[ProductSubcategory] varchar(8000) NULL, 
+	[PotentialProfitMarginPercent] decimal(5,2) NULL, 
+	[Region] varchar(8000) NULL, 
+	[Country] varchar(8000) NULL, 
+	[State] varchar(8000) NULL, 
+	[City] varchar(8000) NULL, 
+	[FullLocationPath] varchar(8000) NULL
+);

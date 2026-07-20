@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Single File Data from gitub"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ed7e1665-83ab-835d-4bd2-5cc5ebcf5870"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "InvokeDataBuildToolJob",
+        "typeProperties": {
+          "dataBuildToolJobId": "4a9af335-f5eb-8acc-41da-14274a96bc3b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "threads": 4
+        },
+        "externalReferences": {
+          "connection": "88ca0ad4-d764-47cb-b902-41a34bbb8c16"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "EnterprizeSales",
+        "dependsOn": []
+      },
+      {
+        "type": "Office365Email",
+        "typeProperties": {
+          "body": "<p>Hi , Your Dbt Job @{activity('EnterprizeSales').output} Is Failled Check your Enterprize Dbt Job and Pipeline </p>",
+          "to": "Nadir@codenai.onmicrosoft.com",
+          "subject": "Failure Notification"
+        },
+        "externalReferences": {
+          "connection": "6a9199f2-7585-46e2-ae03-e39972c40f35"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Office365Email2",
+        "dependsOn": [
+          {
+            "activity": "EnterprizeSales",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Office365Email",
+        "typeProperties": {
+          "body": "<p>@{activity('EnterprizeSales').output}</p>",
+          "to": "Nadir@codenai.onmicrosoft.com",
+          "subject": "Sucess"
+        },
+        "externalReferences": {
+          "connection": "12044bb9-56c7-4919-b138-b690418bd67f"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Office365Email3",
+        "dependsOn": [
+          {
+            "activity": "EnterprizeSales",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

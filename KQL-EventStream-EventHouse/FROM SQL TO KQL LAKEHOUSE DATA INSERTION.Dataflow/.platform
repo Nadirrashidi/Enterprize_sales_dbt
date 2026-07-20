@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "FROM SQL TO KQL LAKEHOUSE DATA INSERTION"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "49e35c34-6d65-affb-4df7-632b715973bb"
+  }
+}

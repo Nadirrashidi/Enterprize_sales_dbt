@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "MulitFile Reading from Github"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "246ae162-6b58-9a27-43a7-29fe33d78600"
+  }
+}

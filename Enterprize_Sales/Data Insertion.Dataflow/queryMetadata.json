@@ -1,0 +1,45 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "Data Insertion",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "DefaultDestination": {
+      "queryId": "38c33715-f4fc-48b2-a8b4-f0396eda25a4",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "DimCustomer": {
+      "queryId": "8b2baa0e-f7d0-45af-9209-0cd0d751d932",
+      "queryName": "DimCustomer"
+    },
+    "DimGeography": {
+      "queryId": "5445c4c1-4052-4a14-8b1a-8107486d842c",
+      "queryName": "DimGeography"
+    },
+    "DimProduct": {
+      "queryId": "9aa1395a-36d0-484e-b033-3f35be6abfda",
+      "queryName": "DimProduct"
+    },
+    "FactSales": {
+      "queryId": "d563d9f9-44ff-4973-b3c4-39de50fad2a8",
+      "queryName": "FactSales"
+    }
+  },
+  "connections": [
+    {
+      "path": "Warehouse",
+      "kind": "Warehouse",
+      "connectionId": "{\"ClusterId\":\"5f7cb3dd-7c8e-4d63-ab06-fbb829da5548\",\"DatasourceId\":\"7add108f-52f9-403f-958d-8be4f21106c1\"}"
+    },
+    {
+      "path": "https://codenai-my.sharepoint.com/personal/nadir_codenai_onmicrosoft_com/",
+      "kind": "Web",
+      "connectionId": "{\"ClusterId\":\"5f7cb3dd-7c8e-4d63-ab06-fbb829da5548\",\"DatasourceId\":\"335a2dd0-2e02-4cc4-a99b-f70a31445627\"}"
+    }
+  ]
+}

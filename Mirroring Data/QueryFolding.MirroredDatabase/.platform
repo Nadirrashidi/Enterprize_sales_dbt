@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "MirroredDatabase",
+    "displayName": "QueryFolding"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ddd10d61-fa58-a44f-4784-df22bdd760f6"
+  }
+}

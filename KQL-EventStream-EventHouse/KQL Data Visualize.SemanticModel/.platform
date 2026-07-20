@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "KQL Data Visualize"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "eac23f1d-a4e4-8d27-4d02-f0976e1c7710"
+  }
+}

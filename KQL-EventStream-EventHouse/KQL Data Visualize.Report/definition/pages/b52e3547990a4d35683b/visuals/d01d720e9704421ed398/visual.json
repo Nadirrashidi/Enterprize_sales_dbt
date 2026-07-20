@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "d01d720e9704421ed398",
+  "position": {
+    "x": 10.190271475201019,
+    "y": 660.6692673088661,
+    "z": 3,
+    "height": 307.40652283523076,
+    "width": 1212.6423055489213,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ApplicationLogs"
+                    }
+                  },
+                  "Property": "Time Frame"
+                }
+              },
+              "queryRef": "ApplicationLogs.Time Frame",
+              "nativeQueryRef": "Time Frame",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ApplicationLogs"
+                        }
+                      },
+                      "Property": "LogID"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(ApplicationLogs.LogID)",
+              "nativeQueryRef": "Count of LogID"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6d254e8af4803f8cca0b",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ApplicationLogs"
+                  }
+                },
+                "Property": "LogID"
+              }
+            },
+            "Function": 5
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "59ee3c709b5a74e8965b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ApplicationLogs"
+              }
+            },
+            "Property": "Time Frame"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}
