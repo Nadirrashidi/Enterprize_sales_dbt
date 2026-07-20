@@ -6,5 +6,5 @@ with raw_geography as (
 )
 
 select
-    
+    *
 from raw_geography
